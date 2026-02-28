@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Подтвердите, что вы не робот</title>
+    <style>
+      /* Стили для маскировки под Google */
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: #f9f9f9;
+        font-family: "Roboto", arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      #captcha-container {
+        background: #fff;
+        border: 1px solid #d3d3d3;
+        padding: 20px;
+        border-radius: 3px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        user-select: none;
+        display: flex;
+        align-items: center;
+        width: 300px;
+        transition: background 0.2s;
+      }
+
+      #captcha-container:hover {
+        border: 1px solid #b2b2b2;
+      }
+
+      .checkbox {
+        width: 28px;
+        height: 28px;
+        border: 2px solid #c1c1c1;
+        border-radius: 2px;
+        margin-right: 15px;
+        background: #fff;
+      }
+
+      .label {
+        font-size: 14px;
+        color: #555;
+        flex-grow: 1;
+      }
+
+      .logo {
+        text-align: center;
+      }
+
+      .logo img {
+        width: 32px;
+        display: block;
+        margin: 0 auto;
+      }
+
+      .logo-text {
+        font-size: 10px;
+        color: #555;
+        margin-top: 5px;
+      }
+
+      /* Контейнер скримера */
+      #screamer-wrap {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: #000;
+        z-index: 9999;
+      }
+
+      #screamer-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Эффекты */
+      .shake {
+        animation: shake-anim 0.04s infinite;
+      }
+      @keyframes shake-anim {
+        0% {
+          transform: translate(10px, 10px) scale(1.1);
+        }
+        50% {
+          transform: translate(-20px, 15px) scale(1.15);
+        }
+        100% {
+          transform: translate(10px, -15px) scale(1.1);
+        }
+      }
+
+      .strobe {
+        animation: strobe-anim 0.06s infinite;
+      }
+      @keyframes strobe-anim {
+        0% {
+          filter: invert(0);
+          background: #fff;
+        }
+        50% {
+          filter: invert(1);
+          background: #000;
+        }
+        100% {
+          filter: invert(0);
+          background: #fff;
+        }
+      }
+    </style>
+  </head>
+  <body onclick="panic()">
+    <div id="captcha-container">
+      <div class="checkbox"></div>
+      <div class="label">Я не робот</div>
+      <div class="logo">
+        <img
+          src="https://www.gstatic.com/recaptcha/api2/logo_48.png"
+          alt="reCAPTCHA"
+        />
+        <div class="logo-text">reCAPTCHA<br />Конфиденциальность</div>
+      </div>
+    </div>
+
+    <div id="screamer-wrap">
+      <img
+        src="https://i.ytimg.com/vi/R6VBVOL150M/hq720.jpg?sqp=-oaymwEYCNAFENAFSFryq4qpAwoIARUAAIhC0AEB&amp;rs=AOn4CLBLAoMsEs2T7QrUD4QlellkzUJ1Aw"
+      />
+    </div>
+
+    <audio id="scream-audio" src="scream.mp3" loop preload="auto"></audio>
+
+    <script>
+      function panic() {
+        const wrap = document.getElementById("screamer-wrap");
+        const audio = document.getElementById("scream-audio");
+        const captcha = document.getElementById("captcha-container");
+
+        captcha.style.display = "none";
+        wrap.style.display = "block";
+        wrap.classList.add("shake");
+        document.body.classList.add("strobe");
+
+        audio.volume = 1.0;
+        audio.play().catch(() => {});
+
+        // Полноэкранный режим
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+
+        // Вибрация
+        if (navigator.vibrate) {
+          setInterval(() => {
+            navigator.vibrate([400, 100, 400]);
+          }, 500);
+        }
+      }
+
+      // Блокировка выхода и кликов
+      document.addEventListener("contextmenu", (e) => e.preventDefault());
+    </script>
+  </body>
+</html>
